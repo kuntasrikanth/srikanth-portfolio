@@ -1191,3 +1191,21 @@ h1 em{font-style:italic}
 .hbtn.pri:active{background:var(--btn-active)}
 .hbtn:focus-visible,.hbtn.pri:focus-visible{outline:none;box-shadow:0 0 0 4px var(--btn-halo)}
 @media (max-width:640px){.hero-cta{display:flex;justify-content:center;gap:4px;max-width:none}.hbtn{padding:0 14px}.hbtn.pri{padding:0 26px}}
+
+/* ---- one button system, three tiers (iOS style) ----
+   1 filled: the one main action on each screen or pop-up (Email, More work, YouTube, LinkedIn post, PDF, Send)
+   2 tinted: light blue fill, blue text, for the second action (CV, LinkedIn, Resume, Copy)
+   3 text link with a chevron or an arrow: inside cards (Store, GitHub, Story) */
+:root{--tint:color-mix(in srgb,var(--link) 10%,transparent);--tint-hi:color-mix(in srgb,var(--link) 17%,transparent)}
+:root[data-sky="night"]{--tint:color-mix(in srgb,var(--link) 18%,transparent);--tint-hi:color-mix(in srgb,var(--link) 27%,transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-sky]){--tint:color-mix(in srgb,var(--link) 18%,transparent);--tint-hi:color-mix(in srgb,var(--link) 27%,transparent)}}
+.hbtn:not(.pri),.hello .cta.alt,.letter .lt-ft button:not(.lt-send){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 20px;
+  border:0;border-radius:980px;background:var(--tint);color:var(--link);box-shadow:none;font:400 17px/1.17648 var(--sans);letter-spacing:-.022em;text-decoration:none;transition:background-color .12s linear}
+.hbtn:not(.pri):hover,.hello .cta.alt:hover,.letter .lt-ft button:not(.lt-send):hover{background:var(--tint-hi);transform:none}
+.hbtn:not(.pri)[target="_blank"]::after{content:"\2197";font-size:.82em}
+.chcard .go,.cvsheet .dl,.letter .lt-ft .lt-send,[data-sky="night"] .chcard .go{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 22px;
+  border:0;border-radius:980px;background:var(--btn);color:var(--btn-ink);font:400 17px/1.17648 var(--sans);letter-spacing:-.022em;text-decoration:none;transition:background-color .12s linear}
+.chcard .go:hover,.cvsheet .dl:hover,.letter .lt-ft .lt-send:hover,[data-sky="night"] .chcard .go:hover{background:var(--btn-hover)}
+.hbtn:not(.pri):focus-visible,.hello .cta.alt:focus-visible,.chcard .go:focus-visible,.cvsheet .dl:focus-visible,.letter .lt-ft button:focus-visible{outline:none;box-shadow:0 0 0 4px var(--btn-halo)}
+/* pop-up controls: round glass buttons */
+.room .x,.room .ctl button{border-radius:50%}

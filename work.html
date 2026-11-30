@@ -66,6 +66,13 @@ footer a{color:var(--fg)}
 .btn.pri:hover{background:color-mix(in srgb,var(--btn) 88%,#000)}
 .btn:focus-visible,.links a:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--btn),0 0 0 4px var(--btn-halo)}
 .btn.pri:focus-visible{box-shadow:0 0 0 4px var(--btn-halo)}
+
+/* same three-tier buttons as the home page: Email filled, everything else tinted */
+:root{--link:#0066cc;--tint:color-mix(in srgb,var(--link) 10%,transparent);--tint-hi:color-mix(in srgb,var(--link) 17%,transparent)}
+@media (prefers-color-scheme:dark){:root{--link:#2997ff;--tint:color-mix(in srgb,var(--link) 18%,transparent);--tint-hi:color-mix(in srgb,var(--link) 27%,transparent)}}
+.btn:not(.pri),.links a{background:var(--tint);color:var(--link);box-shadow:none;border:0;padding:0 20px}
+.btn:not(.pri):hover,.links a:hover{background:var(--tint-hi)}
+.btn:not(.pri):focus-visible,.links a:focus-visible{box-shadow:0 0 0 4px var(--btn-halo)}
 </style>
 </head>
 <body>
